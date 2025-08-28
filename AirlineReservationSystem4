@@ -1,0 +1,398 @@
+Androide Studio me pest krne ke liye file name bhi diye huye h
+
+<!-- this code add in activity_login.xml file in layout -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="#FFFFFF"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/editTextEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Email"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/editTextPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:minHeight="48dp" />
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:text="Login"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+__________________________________________________________________________________________________________________________
+
+// enter in this file- LoginActivity.java
+package com.example.airlinereservationsystem4;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class LoginActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+
+        EditText email = findViewById(R.id.editTextEmail);
+        EditText password = findViewById(R.id.editTextPassword);
+        Button btnLogin = findViewById(R.id.btnLogin);
+
+        btnLogin.setOnClickListener(v -> {
+            // Mock login validation, replace with real one
+            if(email.getText().toString().equals("user@example.com") &&
+                    password.getText().toString().equals("123456")) {
+                Intent intent = new Intent(LoginActivity.this, SearchActivity.class);
+                startActivity(intent);
+                finish();
+            } else {
+                Toast.makeText(this, "Invalid login!", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
+
+__________________________________________________________________________________________________________________________
+
+<!--activity_search.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="#FFFFFF"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/editTextFrom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="From"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/editTextTo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="To"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/editTextDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Date (YYYY-MM-DD)"
+        android:minHeight="48dp" />
+
+    <Button
+        android:id="@+id/btnSearchFlights"
+        android:text="Search Flights"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+
+__________________________________________________________________________________________________________________________
+
+// SearchActivity.java
+package com.example.airlinereservationsystem4;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SearchActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_search);
+
+        EditText from = findViewById(R.id.editTextFrom);
+        EditText to = findViewById(R.id.editTextTo);
+        EditText date = findViewById(R.id.editTextDate);
+        Button btn = findViewById(R.id.btnSearchFlights);
+
+        btn.setOnClickListener(v -> {
+            Intent intent = new Intent(SearchActivity.this, FlightOptionsActivity.class);
+            intent.putExtra("from", from.getText().toString());
+            intent.putExtra("to", to.getText().toString());
+            intent.putExtra("date", date.getText().toString());
+            startActivity(intent);
+        });
+    }
+}
+
+__________________________________________________________________________________________________________________________
+
+<!-- res/layout/activity_flight_options.xml -->
+<ListView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/listViewFlights"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="#FFFFFF"/>
+
+__________________________________________________________________________________________________________________________
+
+// FlightOptionsActivity.java
+package com.example.airlinereservationsystem4;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class FlightOptionsActivity extends AppCompatActivity {
+    String[] flights = {"Flight A - 10:00 AM", "Flight B - 01:00 PM", "Flight C - 05:00 PM"};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_flight_options);
+
+        ListView list = findViewById(R.id.listViewFlights);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, flights);
+        list.setAdapter(adapter);
+
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            String flightSelected = flights[position];
+            Intent intent = new Intent(FlightOptionsActivity.this, PassengerDetailsActivity.class);
+            intent.putExtra("flight", flightSelected);
+            startActivity(intent);
+        });
+    }
+}
+
+__________________________________________________________________________________________________________________________
+
+<!-- res/layout/activity_passenger_details.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="#FFFFFF"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/editTextPassenger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Passenger Name"
+        android:minHeight="48dp" />
+
+    <Button
+        android:id="@+id/btnConfirm"
+        android:text="Confirm Booking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+
+__________________________________________________________________________________________________________________________
+
+
+// PassengerDetailsActivity.java
+package com.example.airlinereservationsystem4;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class PassengerDetailsActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_passenger_details);
+
+        EditText passenger = findViewById(R.id.editTextPassenger);
+        Button btnConfirm = findViewById(R.id.btnConfirm);
+
+        btnConfirm.setOnClickListener(v -> {
+            Intent intent = new Intent(PassengerDetailsActivity.this, ConfirmationActivity.class);
+            intent.putExtra("passenger", passenger.getText().toString());
+            startActivity(intent);
+        });
+    }
+}
+
+__________________________________________________________________________________________________________________________
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="18dp"
+    android:background="#F8F8F8">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:elevation="3dp"
+        android:padding="18dp"
+        android:layout_gravity="center">
+
+        <TextView
+            android:id="@+id/textTripDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trip to Lisbon"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/textPassengerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Passenger: DOE/JOHN MR."
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/textReservationCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reservation Code: MIFC70"
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/textFlightDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Flight: Air France AF 1194\nClass: ECONOMY\nStatus: Confirmed"
+            android:textSize="15sp"
+            android:textColor="#222222"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/textOriginDestDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CDG (Paris, FR) → LIS (Lisbon, PT)\nDate: 05 Dec 2023"
+            android:textSize="15sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/textDepartureArrival"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Depart: 16:00 (Terminal 2F)\nArrive: 17:35 (Terminal 1)"
+            android:textSize="15sp"
+            android:textColor="#444444"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/textSeat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Seat: 32A"
+            android:textSize="15sp"
+            android:textColor="#222222"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/textBookingStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Booking: Confirmed"
+            android:textSize="15sp"
+            android:textColor="#228B22"
+            android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>
+
+__________________________________________________________________________________________________________________________
+
+package com.example.airlinereservationsystem4;
+
+import android.os.Bundle;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class ConfirmationActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_confirmation);
+
+        // Example data — aap actual user input se yeh data pass karo previous activity se
+        String passengerName = getIntent().getStringExtra("passenger");
+        String flight = getIntent().getStringExtra("flight");
+        String from = getIntent().getStringExtra("from");
+        String to = getIntent().getStringExtra("to");
+        String date = getIntent().getStringExtra("date");
+        String seat = "32A"; // hardcoded or from user selection
+        String bookingCode = "MIFC70"; // generate or pass
+
+        ((TextView) findViewById(R.id.textTripDetails)).setText("Trip to " + to);
+        ((TextView) findViewById(R.id.textPassengerName)).setText("Passenger: " + passengerName);
+        ((TextView) findViewById(R.id.textReservationCode)).setText("Reservation Code: " + bookingCode);
+        ((TextView) findViewById(R.id.textFlightDetails)).setText("Flight: " + flight + "\nClass: ECONOMY\nStatus: Confirmed");
+        ((TextView) findViewById(R.id.textOriginDestDate)).setText(from + " → " + to + "\nDate: " + date);
+        ((TextView) findViewById(R.id.textDepartureArrival)).setText("Depart: 16:00 (Terminal 2F)\nArrive: 17:35 (Terminal 1)");
+        ((TextView) findViewById(R.id.textSeat)).setText("Seat: " + seat);
+        ((TextView) findViewById(R.id.textBookingStatus)).setText("Booking: Confirmed");
+    }
+}
+
+_______________________________________________________________________________________________________________________________________________________________
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.airlinereservationsystem4">
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AirlineReservationSystem4">
+
+        <!-- Main launcher activity -->
+        <activity android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Other activities for booking process -->
+        <activity android:name=".SearchActivity"/>
+        <activity android:name=".FlightOptionsActivity"/>
+        <activity android:name=".PassengerDetailsActivity"/>
+        <activity android:name=".ConfirmationActivity"/>
+
+    </application>
+
+</manifest>
